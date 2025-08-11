@@ -1,0 +1,37 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Company {
+  id      Int    @id @default(autoincrement())
+  name    String @unique
+  users   User[]
+}
+
+model Role {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  users User[]
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  password     String
+  is_deleted   Boolean  @default(false)
+  company      Company  @relation(fields: [companyId], references: [id])
+  companyId    Int
+  role         Role     @relation(fields: [roleId], references: [id])
+  roleId       Int
+  createdBy    User?    @relation("creatorRelation", fields: [createdById], references: [id])
+  createdById  Int?
+  createdByOf  User[]   @relation("creatorRelation")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
