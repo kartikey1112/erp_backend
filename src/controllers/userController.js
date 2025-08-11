@@ -3,7 +3,6 @@ const bcrypt = require("bcrypt");
 require("dotenv").config();
 exports.createUser = async (req, res) => {
   try {
-    console.log(req.body);
     const { name, email, password, role_id } = req.body;
     if (!name || !email || !password || !role_id) {
       return res

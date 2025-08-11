@@ -15,8 +15,8 @@ exports.login = async (req, res) => {
 
     if (!user || user.is_deleted) return res.status(401).json({ message: 'Invalid credentials' });
 
-    //  const match = await bcrypt.compare(password, user.password);
-    // if (!match) return res.status(401).json({ message: 'Invalid credentials' });
+     const match = await bcrypt.compare(password, user.password);
+    if (!match) return res.status(401).json({ message: 'Invalid credentials' });
 
     const payload = {
       userId: user.id,
